@@ -1,0 +1,20 @@
+<!doctype html>
+<html>
+<body>
+
+<button id="start">시작</button>
+
+<script>
+document.getElementById("start").onclick = async () => {const stream = await navigator.mediaDevices.getUserMedia({audio: true});
+  const ctx = new AudioContext();
+  const source = ctx.createMediaStreamSource(stream);
+  const gain = ctx.createGain();
+  // 거의 안 들림
+  gain.gain.value = 0.03;
+  source.connect(gain);
+  gain.connect(ctx.destination);
+};
+</script>
+
+</body>
+</html>
